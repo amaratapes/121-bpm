@@ -121,11 +121,19 @@ by('back').onclick=by('menu').onclick=menu
 by('prev').onclick=()=>seek(-1)
 by('next').onclick=()=>seek(1)
 by('pause').onclick=toggle
-function input(){
+// Guarda un toque ligeramente adelantado hasta que se abra la ventana.
+function input(touch=false){
  if(mode==='idle'||mode==='end')start(false)
  else if(mode==='play'){
   const t=audio.time()
+  if(touch){
+   if(update(s,t)==='hit')refresh(s,false,active())
+   const n=s.n+Number(s.jump!==null)
+   const early=s.path(n).target-windowAt(s,n)-t
+   if(early>0&&early*beat<=.065){s.pending=n;return}
+  }
   if(press(s,t)){
+   s.pending=null
    if(!learned){
     learned=true
     by('hint').hidden=true
@@ -136,7 +144,12 @@ function input(){
  }
 }
 document.querySelector('section').onpointerdown=e=>{
- if(e.button===0&&!e.target.closest('button,select'))input()
+ if(e.button===0&&!e.target.closest('button,select'))input(e.pointerType==='touch')
+}
+const footer=document.querySelector('footer')
+footer.style.touchAction='manipulation'
+footer.onpointerdown=e=>{
+ if(mode==='play'&&e.pointerType==='touch')input(true)
 }
 window.onkeydown=e=>{
  if(by('guide').open)return
@@ -191,6 +204,7 @@ function frame(ms){
    const event=update(s,t)
    if(event==='hit')refresh(s,false,active())
    if(event==='miss')mode='fall'
+   else if(s.pending===s.n&&t>=s.target-windowAt(s))input()
   }
   const fall=mode==='fall'?t-s.target-windowAt(s):0
   draw(s,idle?1.5+.09*Math.sin(t):t,idle,fall,world,t)
