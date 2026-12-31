@@ -1,8 +1,28 @@
+import {enableExtras,advance} from './extras.js'
 import * as studio from './studio.js'
 import {beatRoute,lanes} from './pattern.js'
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)
+if('serviceWorker' in navigator){
+ const sw=navigator.serviceWorker
+ // Aplicar la nueva copia completa sin interrumpir una partida o el editor.
+ let pending=false
+ const applyUpdate=()=>{
+  if(pending&&mode==='choice'&&!document.querySelector('dialog[open]')){
+   pending=false
+   location.reload()
+  }
+ }
+ if(sw.controller)sw.addEventListener('controllerchange',()=>{
+  pending=true
+  applyUpdate()
+ })
+ sw.register('./sw.js',{updateViaCache:'none'})
+   .then(reg=>{if(reg.active&&navigator.onLine)return reg.update()})
+   .catch(()=>{}) // La copia instalada sigue disponible sin red.
+ document.addEventListener('close',applyUpdate,true)
+ window.addEventListener('return-to-choice',applyUpdate)
+}
 let own=null
-import {fresh,press,update,windowAt} from './physics.js'
+import {fresh,press,windowAt} from './physics.js'
 import * as audio from './audio.js'
 import {by,screen,lights,refresh,standby,skin} from './ui.js'
 import {beat,difficulty} from './config.js'
@@ -52,6 +72,7 @@ by('track').onchange=listen
 by('change').onclick=()=>{
  cancelPreview()
  world=null;mode='choice';skin(null);screen('choice')
+ window.dispatchEvent(new Event('return-to-choice'))
 }
 function enterStudio(){
  cancelPreview();mode='studio';screen('none');studio.open(world)
@@ -69,6 +90,7 @@ function start(demo){
  seed=Math.random()*2**32
  s=fresh(seed)
  offset=0
+ if(!demo&&!own)enableExtras(s)
  if(own){s.path=beatRoute(own.rows);s.target=s.path(0).target}
  by("beatName").textContent=own?own.name:""
  audio.play(on,track,0,false,own)
@@ -127,7 +149,7 @@ function input(touch=false){
  else if(mode==='play'){
   const t=audio.time()
   if(touch){
-   if(update(s,t)==='hit')refresh(s,false,active())
+   step(t)
    const n=s.n+Number(s.jump!==null)
    const early=s.path(n).target-windowAt(s,n)-t
    if(early>0&&early*beat<=.065){s.pending=n;return}
@@ -188,6 +210,12 @@ document.onvisibilitychange=()=>{
  if(mode==='play'||mode==='fall')finish()
  if(mode==='demo'&&!paused)toggle()
 }
+function step(t){
+ const score=s.score
+ const event=advance(s,t,audio.accent)
+ if(event==='hit'||score!==s.score)refresh(s,false,active())
+ return event
+}
 function frame(ms){
  const idle=mode==='idle'
  if(mode==='studio')studio.frame(ms)
@@ -201,8 +229,12 @@ function frame(ms){
   if(mode==='play'){
    const bar=Math.max(1,1+Math.floor(t/4))
    if(s.bar!==bar){s.bar=bar;refresh(s,false,active())}
-   const event=update(s,t)
-   if(event==='hit')refresh(s,false,active())
+   const event=step(t)
+   if(s.extras){
+    const e=s.extras,left=Math.ceil(e.until-t)
+    const label=[left>0?'×2 · '+left:'',e.saves?'SAVE ×'+e.saves:''].filter(Boolean).join(' / ')
+    if(by('beatName').textContent!==label)by('beatName').textContent=label
+   }
    if(event==='miss')mode='fall'
    else if(s.pending===s.n&&t>=s.target-windowAt(s))input()
   }

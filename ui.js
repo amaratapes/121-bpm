@@ -45,7 +45,7 @@ export function refresh(s,over=false,instruments){
   try{localStorage[key]=best}catch{}
   by('best').textContent=format(best)
   by('total').textContent=format(s.score)
-  by('stats').innerHTML='BEST '+format(best)+'<br>'+s.perfect+' PERFECT · '+count+'/8 CAPAS'
+  by('stats').innerHTML='BEST '+format(best)+'<br>'+s.perfect+' PERFECT · '+count+'/8 CAPAS'+(s.extras?' · '+s.extras.count+' EXTRAS':'')
   screen('end')
  }
 }
