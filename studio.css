@@ -1,0 +1,100 @@
+[hidden],.editing section,.editing footer,.editing header label{display:none!important}
+.editing #sound{margin-left:auto}
+.editing .brand{font-size:0}
+.editing .brand:after{content:"STUDIO MODE";font-size:clamp(12px,2vw,24px);letter-spacing:.1em}
+.credits{text-align:center;font-size:clamp(8px,1vw,11px);opacity:.7;margin-top:1.6%}
+body{padding: max(8px,env(safe-area-inset-top)) env(safe-area-inset-right) max(16px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+main{max-width:100%}
+#intro{width:54%;left:23%}
+#intro button{padding:.68em .86em}
+#studio,#save{background:#ffbb33;color:#191918}
+#hud{z-index:1}
+#beatName{margin:0}
+#quit{vertical-align:middle}
+#desk{display:grid;gap:clamp(9px,1.8dvh,18px)}
+.lcd,.mixer,.transport,.bank{display:flex;align-items:center;gap:1.3%}
+.lcd{border:6px solid #25201d;background:repeating-linear-gradient(#0000 0 3px,#4319000d 3px 4px),linear-gradient(120deg,#ffbe35,#f89619);border-radius:15px;box-shadow:inset 0 4px 12px #482100aa,0 2px #fff9;padding:0 3%;color:#211815;letter-spacing:.1em}
+.punk .lcd{background:linear-gradient(120deg,#f65,#f3381c)}
+#face{width:21%;height:clamp(84px,15dvh,160px);object-fit:contain;filter:grayscale(1) contrast(1.7);mix-blend-mode:multiply}
+.memory{flex:1;min-width:0}
+.bank{border-top:2px solid;margin-top:6px;padding-top:5px}
+.bank input,.bank select{font:900 clamp(16px,2.4vw,27px) monospace;background:none;color:inherit;box-shadow:none;padding:0;border:0;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+.bank input{min-width:0;width:100%}
+#desk button{justify-content:center;touch-action:manipulation;white-space:nowrap;min-width:0}
+#desk button:active{translate:0 2px;box-shadow:none}
+.mixer button,.transport button{background:linear-gradient(#fff9,#0001),#ecdfc9;color:#171514;box-shadow:0 3px #685948,0 4px 4px #0007;border:1px solid #766754}
+.mixer b{width:23%;background:#211f20;color:#fff4db;text-align:center;padding:7px;border-radius:6px}
+.mixer label{display:grid;grid-template-columns:1fr auto;gap:2px;width:25%}
+.mixer input{grid-column:span 2;width:100%;margin:0;accent-color:var(--orange)}
+#grid{display:grid;grid-template-columns:10% repeat(16,1fr);gap:clamp(3px,.54vw,7px);background:#191718;border:5px solid #302d2b;padding:1.3%;border-radius:11px}
+#grid button{font-size:clamp(8px,1vw,13px);padding:0;background:#403b3b;height:clamp(18px,3.55dvh,40px);box-shadow:inset 0 2px #fff1}
+#grid .chosen,#grid [aria-pressed=true]{background:var(--orange);box-shadow:inset 0 2px #fff4,0 0 8px #ff5b3055}
+#grid button:nth-child(17n+1){letter-spacing:.06em}
+#grid button.now{outline:2px solid #ffbb33}
+#keys{display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+#keys button{display:grid;gap:3px;padding:6px 0;color:#201816;font-size:clamp(12px,1.6vw,22px);background:linear-gradient(#fff3,#0001),var(--key,#ef4432);box-shadow:inset 0 2px #fff7,0 3px #241e19,0 5px 5px #0006}
+#keys button:nth-child(n+5){--key:#ff731d}
+#keys button:nth-child(n+9){--key:#ffbf26}
+#keys button:nth-child(n+13){--key:#f5e5ce}
+#keys button:before{content:'';margin:auto;width:8px;height:8px;border-radius:50%;background:#282320}
+#keys button[aria-pressed=true]:before{background:#fff69a;box-shadow:0 0 5px 2px #ff6200}
+#keys .now{outline:3px solid white}
+.transport{margin:4px 0;gap:10px}
+.transport button{flex:1;height:clamp(38px,6dvh,56px);font-size:clamp(11px,1.35vw,16px)}
+#myBeat{flex:3;background:var(--orange);color:white;letter-spacing:.06em}
+button:disabled{opacity:.55}
+@media(max-width:720px),(max-height:490px){
+ #intro{left:0;width:100%;top:6%}
+ #intro button{font-size:13px;padding:10px}
+ #grid{display:none}
+ .editing{width:min(97vw,530px)}
+ #keys{grid-template-columns:repeat(4,1fr);gap:9px}
+ #keys button{--key:#f5e5ce!important;height:clamp(42px,8dvh,84px);font-size:21px}
+ #keys button[aria-pressed=true]{--key:var(--orange)!important;color:white}
+ .transport{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+ .transport button{font-size:10px;padding:3px}
+ #myBeat{grid-column:1/-1;font-size:16px}
+ .lcd,.mixer{font-size:9px}
+ #desk .mixer button,#exit{padding:9px 7px;font-size:10px}
+ .mixer b{font-size:12px}
+ #face{height:88px}
+ .bank select,.bank input{font-size:14px}
+ .bank select{appearance:none;padding-right:6px;border-right:1px solid}
+ .mixer label{width:22%;font-size:8px}
+ #desk{gap:14px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .editing{width:96vw;padding:9px}
+ .editing header{margin:0}
+ #desk{gap:7px}
+ #face{height:54px}
+ #keys{grid-template-columns:repeat(8,1fr)}
+ #keys button{height:35px;font-size:14px;padding:2px}
+ .transport{display:flex}
+ .editing .credits{margin:0}
+ #intro #change{padding:4px}
+ #intro p{margin:6px}
+}
+@media(min-width:721px) and (min-height:491px){
+ .editing{padding:min(2vw,2.4dvh)}
+ .editing header{margin-bottom:1%}
+ .editing h1{font-size:min(6vw,7.6dvh)}
+ .editing .credits{margin-top:1%}
+ #grid button{height:clamp(16px,3.2dvh,38px)}
+ #grid button[aria-pressed=true]:nth-child(n+18):nth-child(-n+34){background:#ffe5bd}
+ #grid button[aria-pressed=true]:nth-child(n+35):nth-child(-n+51){background:#ffad24}
+ #grid button[aria-pressed=true]:nth-child(n+52):nth-child(-n+68){background:#ffcf50}
+}
+@media(max-width:360px){#desk{gap:10px}#keys{gap:7px}.credits{font-size:7px}}
+#how{margin:1.5% auto 0;padding:9px 16px;letter-spacing:.08em;font-size:11px}
+main:not(.choose):has(#intro[hidden]) #how,.editing #how{display:none}
+#guide{width:min(92vw,460px);max-height:88dvh;overflow:auto;color:#191918;background:#f5ecdc;border:3px solid #191918;border-radius:14px;padding:clamp(16px,4vw,27px);box-shadow:0 12px 45px #0008}
+#guide::backdrop{background:#12100fd9}
+#guide h2{font:bold 30px Arial;margin:0}
+#guide h3{font-size:15px;border-top:1px solid #867c69;padding-top:12px;color:#a9320c}
+#guide p{font:16px/1.38 Arial;letter-spacing:0;margin:6px 0 15px}
+#guide button{background:#ff5722;color:#151311;margin:auto}
+#hint{display:block;width:fit-content;background:#ffbc37;color:#191918;padding:8px 10px;font-size:12px;border-radius:4px;letter-spacing:.06em}
+@media(max-height:500px){#how{margin-top:5px;padding:5px 12px}.credits{margin-top:5px}}
+@media(max-width:670px) and (max-height:760px){main:not(.editing) section{height:52dvh}}
+@media(max-height:500px) and (orientation:landscape){main:not(.editing) section{height:54dvh}}

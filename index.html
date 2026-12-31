@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>121 BPM · Rhythm Arcade</title><link rel="stylesheet" href="style.css">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png">
+<meta name="theme-color" content="#191918"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="studio.css">
+<main class="choose">
+<header><h1>121 <small>BPM</small></h1><div class="brand">ELECTRONIC<br>RHYTHM ARCADE</div>
+<label>BEST<b id="best"></b></label><button id="sound" aria-label="Sonido"><i></i>SOUND</button></header>
+<section tabindex="0" aria-label="Toca para jugar y saltar">
+<canvas></canvas>
+<div id="choice"><h3>CHARACTER SELECT</h3>
+<button id="groove"><b>GROOVE</b>SOUL &amp; FUNK</button>
+<button id="riot"><b>RIOT</b>GARAGE &amp; PUNK</button></div>
+<div id="intro" hidden><h3 id="world"></h3><button id="play">▶ PLAY</button> <button id="demo">DEMO</button> <button id="studio">STUDIO</button>
+<p><select id="track" aria-label="Composición"><option value="-1">RANDOM</option><option value="0">TRACK 01</option><option value="1">TRACK 02</option></select></p><button id="change">◀ CHARACTER SELECT</button></div>
+<div id="hud" hidden><span id="score"></span> <em id="multi"></em> <button id="quit">MENU</button><p id="beatName"></p><span id="hint" hidden>TOCA PARA SALTAR</span></div>
+<div id="lab" hidden><span id="info"></span>
+<nav><button id="prev" aria-label="Sección anterior">◀◀</button><button id="pause">PAUSE</button><button id="next" aria-label="Sección siguiente">▶▶</button><button id="menu">MENU</button></nav></div>
+<div id="end" hidden><canvas id="lost" width="144" height="160"></canvas>GAME OVER<h2 id="total"></h2><p id="stats"></p><strong>↻　PLAY AGAIN</strong><p><button id="back">MENU</button></p></div>
+</section>
+<footer><div class="row"><span>STEP SEQUENCER</span><span id="layer">STANDBY</span><span>4 / 4</span></div><div id="pads"></div><div id="tracks"></div></footer>
+<article id="desk" hidden>
+<div class="lcd"><canvas id="face" width="240" height="240"></canvas>
+<div class="memory"><div>STUDIO MODE　<span id="saved" role="status"></span></div>
+<div class="bank"><select aria-label="Memoria" id="slots"></select><input id="title" maxlength="20" aria-label="Nombre del patrón" autocomplete="off"></div></div>
+<button id="exit">MENU</button></div>
+<div class="mixer"><button id="left" aria-label="Instrumento anterior">◀</button><b id="instrument"></b><button id="right" aria-label="Instrumento siguiente">▶</button>
+<label>SWING <output id="swingValue"></output><input id="swing" type="range" min="50" max="66"></label>
+<label>LEVEL <output id="levelValue"></output><input id="level" type="range" min="0" max="100"></label></div>
+<div id="grid"></div><div id="keys"></div>
+<div class="transport"><button id="halt" aria-label="Detener">■</button><button id="run" aria-label="Reproducir">▶</button><button id="undo">↶ UNDO</button><button id="random">RANDOM</button><button id="save">SAVE</button><button id="myBeat">▶ PLAY MY BEAT</button></div>
+</article>
+<button id="how">?　HOW TO PLAY</button>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">Cómo jugar</h2>
+<p>Elige GROOVE o RIOT y toca un modo.</p>
+<h3>01　PLAY</h3>
+<p>Cuenta dos golpes. En el tercero, toca el escenario para saltar. En ordenador, haz clic o pulsa Espacio. Vuelve a saltar cuando el personaje pase por la marca amarilla y el aro se cierre.</p>
+<h3>02　DEMO</h3>
+<p>El personaje salta solo. Usa las flechas para cambiar de sección y PAUSE para parar la música.</p>
+<h3>03　STUDIO</h3>
+<p>Elige un instrumento con las flechas y toca los pasos para crear un ritmo. Pulsa ▶ para escucharlo, SAVE para guardarlo en este dispositivo y PLAY MY BEAT para jugarlo.</p>
+<form method="dialog"><button>ENTENDIDO</button></form></dialog>
+<div class="credits">121 BPM　·　Designed in Donostia　·　Javier &amp; Wilson · 2026</div>
+</main><script type="module" src="game.js"></script></html>
