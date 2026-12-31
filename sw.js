@@ -1,5 +1,5 @@
 const prefix='121-bpm-'+self.registration.scope+'-'
-const version=prefix+'1.0.0-help2'
+const version=prefix+'1.0.1-touch'
 const files=['./','index.html','style.css','studio.css','characters.png','manifest.webmanifest',
  'icon-180.png','icon-192.png','icon-512.png','audio.js','config.js','demo.js','game.js','music.js',
  'pattern.js','physics.js','render.js','rhythm.js','sprites.js','studio.js','ui.js']
